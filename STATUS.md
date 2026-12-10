@@ -2,7 +2,7 @@
 
 ## What was built
 
-A local-first Model Context Protocol (MCP) server that exposes a personal ebook library (KDP and owned titles) as context for AI assistants. Each book's title, author, format, and notes are read from local markdown files with YAML frontmatter.
+A local-first Model Context Protocol (MCP) server that exposes a personal ebook library (KDP and owned titles) as context for AI assistants. Each book's title, author, format, and notes are read from local markdown files with YAML frontmatter — no account, no API key, no cloud. Built and maintained by Asdale Dynamics, LLC.
 
 Files:
 - `src/catalog.js` — catalog parser: `listBooks`, `findBook`, `searchBooks`, `parseFrontmatter`. Reads `books/` by default, overridable via `EBOOK_CATALOG_DIR`.
@@ -40,11 +40,14 @@ Example MCP client config:
 ## Verification results
 
 - `npm test` (node --test): 7/7 tests pass, 0 failures.
-- Manual MCP stdio smoke test: initialize succeeds, `tools/list` returns all three tools, `get_book` returns book details (case-insensitive title match), `search_books` filters by title/author/format/notes, `ebook://catalog` resource returns all 4 books, unknown title returns an error response.
-- No lint tool is configured in this project.
+- Full MCP stdio smoke test: initialize succeeds; `tools/list` returns `list_books`, `get_book`, `search_books`; `get_book` returns correct title/author/format/notes (case-insensitive title match); `search_books` filters by title/author/format/notes; `ebook://catalog` resource returns all 4 books; unknown title returns `isError: true`; `list_books` returns 4 books.
+- `node --check src/server.js` and dynamic `import()` both succeed.
+- LICENSE copyright line is exactly `Copyright (c) 2026 Asdale Dynamics, LLC`.
+- README credits Asdale Dynamics, LLC and has a Usage section with copy-paste commands.
+- No secrets, API keys, or personal data in files (sample books use fictional names).
 
 ## Known gaps
 
-- The `@modelcontextprotocol/sdk@1.32.2` publish is missing `dist/esm/index.js`, so `src/server.js` imports `Server` from `@modelcontextprotocol/sdk/server/index.js` and the request schemas via a relative path into `node_modules/@modelcontextprotocol/sdk/dist/esm/types.js`. This works with the committed `package-lock.json`, but may need import path updates if the SDK is reinstalled with a fixed layout.
+- `@modelcontextprotocol/sdk@1.32.2` does not expose a clean `types` subpath (`@modelcontextprotocol/sdk/types` fails to resolve), so `src/server.js` imports schemas from `@modelcontextprotocol/sdk/types.js`. This works with the committed `package-lock.json`.
 - `books/` contains fictional sample data; replace it with your own ebook files.
 - stdio transport only; no HTTP/SSE mode.

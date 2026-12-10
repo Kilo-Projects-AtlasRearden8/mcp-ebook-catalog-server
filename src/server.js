@@ -5,7 +5,7 @@ import {
   CallToolRequestSchema,
   ListResourcesRequestSchema,
   ReadResourceRequestSchema,
-} from '../node_modules/@modelcontextprotocol/sdk/dist/esm/types.js';
+} from '@modelcontextprotocol/sdk/types.js';
 import {
   listBooks,
   findBook,
