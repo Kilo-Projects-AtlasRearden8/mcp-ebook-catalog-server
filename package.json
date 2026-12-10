@@ -1,0 +1,21 @@
+{
+  "name": "mcp-ebook-catalog-server",
+  "version": "1.0.0",
+  "description": "Local-first MCP server exposing a personal ebook library (KDP and owned titles) as context for AI assistants: title, author, format, and notes read from local files.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "mcp",
+    "ebook",
+    "catalog",
+    "local-first",
+    "asdale-dynamics"
+  ],
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
